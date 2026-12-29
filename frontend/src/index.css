@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-canvas: 243 246 250;
+  --bg-surface-950: 248 250 252;
+  --bg-surface-900: 255 255 255;
+  --bg-surface-850: 241 245 249;
+  --bg-surface-800: 233 239 246;
+  --bg-surface-700: 221 229 239;
+  --border-line: 218 226 236;
+  --border-line-strong: 193 205 220;
+  --border-line-subtle: 234 240 246;
+  --text-ink: 15 23 42;
+  --text-body: 51 65 85;
+  --text-sub: 71 85 105;
+  --text-mute: 100 116 139;
+  --signal: 13 148 136;
+  --signal-bright: 15 118 110;
+  --signal-ink: 255 255 255;
+  --dot-grid: rgba(15, 23, 42, 0.055);
+  --shadow-panel: 0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 4px 16px -6px rgba(15, 23, 42, 0.06);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: 9 12 16;
+  --bg-surface-950: 11 15 20;
+  --bg-surface-900: 16 21 29;
+  --bg-surface-850: 20 27 37;
+  --bg-surface-800: 25 34 47;
+  --bg-surface-700: 33 45 61;
+  --border-line: 34 45 61;
+  --border-line-strong: 47 62 84;
+  --border-line-subtle: 24 32 44;
+  --text-ink: 248 250 252;
+  --text-body: 226 232 240;
+  --text-sub: 203 213 225;
+  --text-mute: 125 140 163;
+  --signal: 20 184 166;
+  --signal-bright: 45 212 191;
+  --signal-ink: 9 12 16;
+  --dot-grid: rgba(148, 163, 184, 0.06);
+  --shadow-panel: 0 1px 0 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-body font-sans antialiased selection:bg-signal/25 selection:text-ink transition-colors duration-200;
+    background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface-900 border border-line rounded-xl shadow-panel;
+  }
+
+  .panel-interactive {
+    @apply panel transition-all duration-150 hover:border-line-strong hover:bg-surface-850;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-[13px] font-medium transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-bright disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap;
+  }
+
+  .btn-primary {
+    @apply btn bg-signal-bright text-signal-ink font-semibold hover:opacity-90 active:scale-[0.99];
+  }
+
+  .btn-ghost {
+    @apply btn bg-surface-800 border border-line text-ink hover:bg-surface-700 hover:border-line-strong;
+  }
+
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-500 border border-rose-500/40;
+  }
+
+  .btn-sm {
+    @apply px-2.5 py-1.5 text-xs rounded-md;
+  }
+
+  .input {
+    @apply bg-surface-950 border border-line rounded-lg px-3 py-2 text-[13px] text-ink placeholder:text-mute/75 transition-colors focus:border-signal-bright focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal-bright/50 disabled:opacity-50;
+  }
+
+  .th {
+    @apply text-left font-mono text-[11px] uppercase tracking-wider font-medium text-mute px-4 py-3 border-b border-line bg-surface-950/90 whitespace-nowrap;
+  }
+
+  .td {
+    @apply px-4 py-3 text-[13px] border-b border-line-subtle text-body;
+  }
+
+  .tr-hover {
+    @apply transition-colors hover:bg-surface-850;
+  }
+
+  .label {
+    @apply block font-mono text-[11px] uppercase tracking-wider text-mute mb-1.5;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium border border-line bg-surface-800 text-body;
+  }
+}
+
+@media print {
+  aside,
+  header.topbar,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #000 !important;
+  }
+  .panel {
+    border-color: #cbd5e1 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+}

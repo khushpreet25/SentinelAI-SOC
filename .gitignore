@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env
+ml-service/app/models/*.joblib
+ml-service/datasets/*.csv
+*.log

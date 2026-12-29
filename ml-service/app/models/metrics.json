@@ -1,0 +1,227 @@
+{
+  "dataset": {
+    "type": "synthetic",
+    "seed": 42,
+    "rows": 9300,
+    "label_noise": 0.02,
+    "test_rows": 2325,
+    "note": "Synthetic data. Scores reflect learning of generated patterns, not real-world performance."
+  },
+  "random_forest": {
+    "accuracy": 0.9776,
+    "macro_f1": 0.9758,
+    "cv5_accuracy_mean": 0.9787,
+    "cv5_accuracy_std": 0.0236,
+    "per_class": {
+      "normal": {
+        "precision": 0.9799,
+        "recall": 0.9879,
+        "f1-score": 0.9839,
+        "support": 741
+      },
+      "brute_force": {
+        "precision": 0.9911,
+        "recall": 0.978,
+        "f1-score": 0.9845,
+        "support": 227
+      },
+      "port_scan": {
+        "precision": 0.969,
+        "recall": 0.9777,
+        "f1-score": 0.9733,
+        "support": 224
+      },
+      "suspicious_login": {
+        "precision": 0.9646,
+        "recall": 0.9689,
+        "f1-score": 0.9667,
+        "support": 225
+      },
+      "privilege_escalation": {
+        "precision": 0.9697,
+        "recall": 0.9868,
+        "f1-score": 0.9782,
+        "support": 227
+      },
+      "lateral_movement": {
+        "precision": 0.9732,
+        "recall": 0.9561,
+        "f1-score": 0.9646,
+        "support": 228
+      },
+      "suspicious_process": {
+        "precision": 0.9866,
+        "recall": 0.9779,
+        "f1-score": 0.9822,
+        "support": 226
+      },
+      "unusual_network": {
+        "precision": 0.9821,
+        "recall": 0.9648,
+        "f1-score": 0.9733,
+        "support": 227
+      }
+    },
+    "labels": [
+      "normal",
+      "brute_force",
+      "port_scan",
+      "suspicious_login",
+      "privilege_escalation",
+      "lateral_movement",
+      "suspicious_process",
+      "unusual_network"
+    ],
+    "confusion_matrix": [
+      [
+        732,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        2
+      ],
+      [
+        2,
+        222,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        219,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        218,
+        2,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        224,
+        0,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        2,
+        2,
+        0,
+        218,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        1,
+        1,
+        1,
+        0,
+        221,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        3,
+        2,
+        1,
+        219
+      ]
+    ],
+    "feature_importance": [
+      {
+        "feature": "distinct_ports_5m",
+        "importance": 0.1241
+      },
+      {
+        "feature": "is_priv_event",
+        "importance": 0.1226
+      },
+      {
+        "feature": "is_unusual_conn",
+        "importance": 0.1209
+      },
+      {
+        "feature": "is_susp_process",
+        "importance": 0.1202
+      },
+      {
+        "feature": "failed_count_10m",
+        "importance": 0.0964
+      },
+      {
+        "feature": "severity_num",
+        "importance": 0.079
+      },
+      {
+        "feature": "is_lateral_port",
+        "importance": 0.0775
+      },
+      {
+        "feature": "is_failed_login",
+        "importance": 0.0726
+      },
+      {
+        "feature": "distinct_dests_10m",
+        "importance": 0.0621
+      },
+      {
+        "feature": "success_after_fail",
+        "importance": 0.0508
+      },
+      {
+        "feature": "is_success_login",
+        "importance": 0.0451
+      },
+      {
+        "feature": "is_external_src",
+        "importance": 0.0222
+      },
+      {
+        "feature": "off_hours",
+        "importance": 0.0065
+      }
+    ]
+  },
+  "isolation_forest": {
+    "trained_on": "normal events only",
+    "threshold": 0.884,
+    "false_positive_rate_on_normal_test": 0.0324,
+    "detection_rate_on_attack_test": 0.5827,
+    "detection_rate_by_class": {
+      "brute_force": 0.9736,
+      "port_scan": 0.5625,
+      "suspicious_login": 0.8133,
+      "privilege_escalation": 0.2907,
+      "lateral_movement": 0.8684,
+      "suspicious_process": 0.1504,
+      "unusual_network": 0.4185
+    }
+  }
+}
